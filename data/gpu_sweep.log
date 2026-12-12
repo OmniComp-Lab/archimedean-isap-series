@@ -1,0 +1,300 @@
+=== STARTING L20 48GB ISAP EXACT SERIES PRODUCTION SWEEP ===
+Fri Dec 11 10:37:59 AM UTC 2026
+------------------------------------------------------------
+[START] lattice=square max_n=52 primes=2 at 10:37:59
+[SQUARE N_max=52] 14 width sweeps | max_cut=14 | M_max=49 | 3 primes x 51 u-pts = 153 eval points
+  [GPU plan] peak_states=1, peak_buf_words=27, free_VRAM=47.35 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w1   L=27 cut= 1 | peak_states=         1 |   0.25s
+  [GPU plan] peak_states=4, peak_buf_words=101, free_VRAM=47.35 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w2   L=26 cut= 2 | peak_states=         4 |   0.23s
+  [GPU plan] peak_states=12, peak_buf_words=287, free_VRAM=47.35 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w3   L=25 cut= 3 | peak_states=        12 |   0.25s
+  [GPU plan] peak_states=43, peak_buf_words=962, free_VRAM=47.35 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w4   L=24 cut= 4 | peak_states=        43 |   0.24s
+  [GPU plan] peak_states=145, peak_buf_words=3041, free_VRAM=47.35 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w5   L=23 cut= 5 | peak_states=       145 |   0.26s
+  [GPU plan] peak_states=487, peak_buf_words=9502, free_VRAM=47.35 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w6   L=22 cut= 6 | peak_states=       487 |   0.28s
+  [GPU plan] peak_states=1659, peak_buf_words=30003, free_VRAM=47.35 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w7   L=21 cut= 7 | peak_states=      1659 |   0.31s
+  [GPU plan] peak_states=5681, peak_buf_words=94428, free_VRAM=47.35 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w8   L=20 cut= 8 | peak_states=      5681 |   0.44s
+  [GPU plan] peak_states=19578, peak_buf_words=296116, free_VRAM=47.35 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w9   L=19 cut= 9 | peak_states=     19578 |   0.81s
+  [GPU plan] peak_states=67993, peak_buf_words=925307, free_VRAM=47.35 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w10  L=18 cut=10 | peak_states=     67993 |   2.04s
+  [GPU plan] peak_states=237956, peak_buf_words=2870752, free_VRAM=47.34 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w11  L=17 cut=11 | peak_states=    237956 |   5.96s
+  [GPU plan] peak_states=838064, peak_buf_words=8795323, free_VRAM=47.28 GB -> B_batch=153 (1 pass(es) for 153 pts)
+  [DONE] swap0_w12  L=16 cut=12 | peak_states=    838064 |  17.96s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU plan] peak_states=2937329, peak_buf_words=26433064, free_VRAM=47.11 GB -> B_batch=110 (2 pass(es) for 153 pts)
+  [DONE] swap0_w13  L=15 cut=13 | peak_states=   2937329 |  55.62s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU plan] peak_states=10015867, peak_buf_words=77340960, free_VRAM=46.50 GB -> B_batch=37 (5 pass(es) for 153 pts)
+  [DONE] swap0_w14  L=14 cut=14 | peak_states=  10015867 | 192.23s
+[SUCCESS SQUARE N_max=52] 458 non-zero (N,m) coefficients | u_checks=75 OK | crt_checks=1250 OK | 286.24s -> data/gpu_square_N52.json
+[END] lattice=square max_n=52 rc=0 at 10:42:45
+------------------------------------------------------------
+[START] lattice=honeycomb max_n=58 primes=2 at 10:42:45
+[HONEYCOMB N_max=58] 21 width sweeps | max_cut=16 | M_max=29 | 3 primes x 31 u-pts = 93 eval points
+  [GPU plan] peak_states=1, peak_buf_words=30, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w1   L=11 cut= 3 | peak_states=         1 |   0.25s
+  [GPU plan] peak_states=4, peak_buf_words=109, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w2   L=11 cut= 4 | peak_states=         4 |   0.21s
+  [GPU plan] peak_states=18, peak_buf_words=448, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w3   L=11 cut= 5 | peak_states=        18 |   0.22s
+  [GPU plan] peak_states=66, peak_buf_words=1444, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w4   L=11 cut= 6 | peak_states=        66 |   0.23s
+  [GPU plan] peak_states=234, peak_buf_words=4510, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w5   L=11 cut= 7 | peak_states=       234 |   0.25s
+  [GPU plan] peak_states=824, peak_buf_words=13849, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w6   L=10 cut= 8 | peak_states=       824 |   0.26s
+  [GPU plan] peak_states=2908, peak_buf_words=41773, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w7   L=10 cut= 9 | peak_states=      2908 |   0.30s
+  [GPU plan] peak_states=10226, peak_buf_words=122220, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w8   L=10 cut=10 | peak_states=     10226 |   0.44s
+  [GPU plan] peak_states=35187, peak_buf_words=344432, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w9   L=10 cut=11 | peak_states=     35187 |   0.83s
+  [GPU plan] peak_states=117172, peak_buf_words=921863, free_VRAM=47.34 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w10  L= 9 cut=12 | peak_states=    117172 |   1.75s
+  [GPU plan] peak_states=363734, peak_buf_words=2293082, free_VRAM=47.32 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w11  L= 9 cut=13 | peak_states=    363734 |   4.37s
+  [GPU plan] peak_states=1016173, peak_buf_words=5241109, free_VRAM=47.28 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w12  L= 9 cut=14 | peak_states=   1016173 |  10.81s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU plan] peak_states=2483680, peak_buf_words=10946524, free_VRAM=47.13 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w13  L= 8 cut=15 | peak_states=   2483680 |  21.96s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU plan] peak_states=5413385, peak_buf_words=21014542, free_VRAM=46.90 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w14  L= 8 cut=16 | peak_states=   5413385 |  47.52s
+  [GPU plan] peak_states=4, peak_buf_words=109, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap1_w1   L=18 cut= 3 | peak_states=         4 |   0.29s
+  [GPU plan] peak_states=56, peak_buf_words=1257, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap1_w2   L=18 cut= 5 | peak_states=        56 |   0.25s
+  [GPU plan] peak_states=556, peak_buf_words=9865, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap1_w3   L=18 cut= 7 | peak_states=       556 |   0.27s
+  [GPU plan] peak_states=5682, peak_buf_words=74152, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap1_w4   L=17 cut= 9 | peak_states=      5682 |   0.33s
+  [GPU plan] peak_states=56727, peak_buf_words=502607, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap1_w5   L=17 cut=11 | peak_states=     56727 |   0.97s
+  [GPU plan] peak_states=458358, peak_buf_words=2801563, free_VRAM=47.32 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap1_w6   L=16 cut=13 | peak_states=    458358 |   4.88s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU plan] peak_states=2691897, peak_buf_words=12222457, free_VRAM=47.12 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap1_w7   L=15 cut=15 | peak_states=   2691897 |  23.41s
+[SUCCESS HONEYCOMB N_max=58] 239 non-zero (N,m) coefficients | u_checks=84 OK | crt_checks=840 OK | 127.48s -> data/gpu_honeycomb_N58.json
+[END] lattice=honeycomb max_n=58 rc=0 at 10:44:53
+------------------------------------------------------------
+[START] lattice=kagome max_n=38 primes=2 at 10:44:53
+[KAGOME N_max=38] 13 width sweeps | max_cut=20 | M_max=35 | 3 primes x 37 u-pts = 111 eval points
+  [GPU plan] peak_states=3, peak_buf_words=111, free_VRAM=47.35 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap0_w1   L= 7 cut= 5 | peak_states=         3 |   0.24s
+  [GPU plan] peak_states=27, peak_buf_words=824, free_VRAM=47.35 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap0_w2   L= 7 cut= 7 | peak_states=        27 |   0.22s
+  [GPU plan] peak_states=256, peak_buf_words=6447, free_VRAM=47.35 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap0_w3   L= 7 cut= 9 | peak_states=       256 |   0.25s
+  [GPU plan] peak_states=1726, peak_buf_words=33051, free_VRAM=47.35 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap0_w4   L= 7 cut=11 | peak_states=      1726 |   0.27s
+  [GPU plan] peak_states=13373, peak_buf_words=179493, free_VRAM=47.35 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap0_w5   L= 6 cut=13 | peak_states=     13373 |   0.40s
+  [GPU plan] peak_states=125236, peak_buf_words=1113149, free_VRAM=47.34 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap0_w6   L= 6 cut=15 | peak_states=    125236 |   0.98s
+  [GPU plan] peak_states=842668, peak_buf_words=5274731, free_VRAM=47.28 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap0_w7   L= 6 cut=17 | peak_states=    842668 |   3.66s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU plan] peak_states=3952182, peak_buf_words=18471229, free_VRAM=47.07 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap0_w8   L= 5 cut=19 | peak_states=   3952182 |  11.04s
+  [GPU plan] peak_states=20, peak_buf_words=626, free_VRAM=47.35 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap1_w1   L=11 cut= 4 | peak_states=        20 |   0.39s
+  [GPU plan] peak_states=914, peak_buf_words=19345, free_VRAM=47.35 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap1_w2   L=11 cut= 8 | peak_states=       914 |   0.27s
+  [GPU plan] peak_states=45717, peak_buf_words=533433, free_VRAM=47.35 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap1_w3   L=11 cut=12 | peak_states=     45717 |   0.68s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU plan] peak_states=1365047, peak_buf_words=8410578, free_VRAM=47.23 GB -> B_batch=111 (1 pass(es) for 111 pts)
+  [DONE] swap1_w4   L=10 cut=16 | peak_states=   1365047 |   7.31s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU plan] peak_states=14172195, peak_buf_words=58825108, free_VRAM=46.31 GB -> B_batch=48 (3 pass(es) for 111 pts)
+  [DONE] swap1_w5   L= 9 cut=20 | peak_states=  14172195 |  77.11s
+[SUCCESS KAGOME N_max=38] 404 non-zero (N,m) coefficients | u_checks=108 OK | crt_checks=1296 OK | 105.06s -> data/gpu_kagome_N38.json
+[END] lattice=kagome max_n=38 rc=0 at 10:46:39
+------------------------------------------------------------
+[START] lattice=bounce max_n=28 primes=2 at 10:46:39
+[BOUNCE N_max=28] 8 width sweeps | max_cut=23 | M_max=25 | 3 primes x 27 u-pts = 81 eval points
+  [GPU plan] peak_states=4, peak_buf_words=99, free_VRAM=47.35 GB -> B_batch=81 (1 pass(es) for 81 pts)
+  [DONE] swap0_w1   L= 4 cut= 4 | peak_states=         4 |   0.24s
+  [GPU plan] peak_states=320, peak_buf_words=4620, free_VRAM=47.35 GB -> B_batch=81 (1 pass(es) for 81 pts)
+  [DONE] swap0_w2   L= 4 cut= 8 | peak_states=       320 |   0.22s
+  [GPU plan] peak_states=13090, peak_buf_words=97587, free_VRAM=47.35 GB -> B_batch=81 (1 pass(es) for 81 pts)
+  [DONE] swap0_w3   L= 4 cut=12 | peak_states=     13090 |   0.28s
+  [GPU plan] peak_states=246956, peak_buf_words=1065091, free_VRAM=47.34 GB -> B_batch=81 (1 pass(es) for 81 pts)
+  [DONE] swap0_w4   L= 4 cut=16 | peak_states=    246956 |   0.65s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU plan] peak_states=1793159, peak_buf_words=5675420, free_VRAM=47.22 GB -> B_batch=81 (1 pass(es) for 81 pts)
+  [DONE] swap0_w5   L= 4 cut=20 | peak_states=   1793159 |   3.11s
+  [GPU plan] peak_states=200, peak_buf_words=3278, free_VRAM=47.35 GB -> B_batch=81 (1 pass(es) for 81 pts)
+  [DONE] swap1_w1   L= 7 cut= 7 | peak_states=       200 |   0.23s
+  [GPU plan] peak_states=167319, peak_buf_words=839202, free_VRAM=47.34 GB -> B_batch=81 (1 pass(es) for 81 pts)
+  [DONE] swap1_w2   L= 7 cut=15 | peak_states=    167319 |   0.50s
+=== STARTING STAGE 2 OPTIMIZED FRUSTRATED ARCHIMEDEAN SWEEP ===
+Fri Dec 11 10:52:05 AM UTC 2026
+------------------------------------------------------------
+[START] lattice=bounce max_n=28 primes=2 at 10:52:05
+[BOUNCE N_max=28] 8 width sweeps | max_cut=23 | M_max=25 | 3 primes x 27 u-pts = 81 eval points
+  [SKIP cached] swap0_w1 (L=4, cut=4, peak_states=4)
+  [SKIP cached] swap0_w2 (L=4, cut=8, peak_states=320)
+  [SKIP cached] swap0_w3 (L=4, cut=12, peak_states=13090)
+  [SKIP cached] swap0_w4 (L=4, cut=16, peak_states=246956)
+  [SKIP cached] swap0_w5 (L=4, cut=20, peak_states=1793159)
+  [SKIP cached] swap1_w1 (L=7, cut=7, peak_states=200)
+  [SKIP cached] swap1_w2 (L=7, cut=15, peak_states=167319)
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU plan] peak_states=6833216, peak_buf_words=18626064, free_VRAM=46.64 GB -> B_batch=81 (1 pass(es) for 81 pts)
+  [DONE] swap1_w3   L= 6 cut=23 | peak_states=   6833216 |   7.31s
+[SUCCESS BOUNCE N_max=28] 249 non-zero (N,m) coefficients | u_checks=78 OK | crt_checks=676 OK | 7.64s -> data/gpu_bounce_N28.json
+[END] lattice=bounce max_n=28 rc=0 at 10:52:13
+------------------------------------------------------------
+[START] lattice=kagome max_n=44 primes=2 at 10:52:13
+[KAGOME N_max=44] 14 width sweeps | max_cut=21 | M_max=41 | 3 primes x 43 u-pts = 129 eval points
+  [GPU plan] peak_states=3, peak_buf_words=129, free_VRAM=47.35 GB -> B_batch=129 (1 pass(es) for 129 pts)
+  [DONE] swap0_w1   L= 8 cut= 5 | peak_states=         3 |   0.23s
+  [GPU plan] peak_states=27, peak_buf_words=986, free_VRAM=47.35 GB -> B_batch=129 (1 pass(es) for 129 pts)
+  [DONE] swap0_w2   L= 8 cut= 7 | peak_states=        27 |   0.25s
+  [GPU plan] peak_states=256, peak_buf_words=7983, free_VRAM=47.35 GB -> B_batch=129 (1 pass(es) for 129 pts)
+  [DONE] swap0_w3   L= 8 cut= 9 | peak_states=       256 |   0.26s
+  [GPU plan] peak_states=1726, peak_buf_words=43407, free_VRAM=47.35 GB -> B_batch=129 (1 pass(es) for 129 pts)
+  [DONE] swap0_w4   L= 7 cut=11 | peak_states=      1726 |   0.28s
+  [GPU plan] peak_states=13623, peak_buf_words=261862, free_VRAM=47.35 GB -> B_batch=129 (1 pass(es) for 129 pts)
+  [DONE] swap0_w5   L= 7 cut=13 | peak_states=     13623 |   0.49s
+  [GPU plan] peak_states=149299, peak_buf_words=2000054, free_VRAM=47.33 GB -> B_batch=129 (1 pass(es) for 129 pts)
+  [DONE] swap0_w6   L= 7 cut=15 | peak_states=    149299 |   1.76s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU plan] peak_states=1398837, peak_buf_words=12710276, free_VRAM=47.18 GB -> B_batch=129 (1 pass(es) for 129 pts)
+  [DONE] swap0_w7   L= 7 cut=17 | peak_states=   1398837 |   8.97s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU plan] peak_states=9551671, peak_buf_words=63400694, free_VRAM=46.12 GB -> B_batch=44 (3 pass(es) for 129 pts)
+  [DONE] swap0_w8   L= 6 cut=19 | peak_states=   9551671 |  41.46s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU dry-run] growing max_states_cap -> 67108864 ...
+  [GPU plan] peak_states=48095495, peak_buf_words=245203232, free_VRAM=42.01 GB -> B_batch=10 (13 pass(es) for 129 pts)
+  [DONE] swap0_w9   L= 6 cut=21 | peak_states=  48095495 | 409.77s
+  [GPU plan] peak_states=20, peak_buf_words=746, free_VRAM=47.35 GB -> B_batch=129 (1 pass(es) for 129 pts)
+  [DONE] swap1_w1   L=12 cut= 4 | peak_states=        20 |   0.41s
+  [GPU plan] peak_states=914, peak_buf_words=24829, free_VRAM=47.35 GB -> B_batch=129 (1 pass(es) for 129 pts)
+  [DONE] swap1_w2   L=12 cut= 8 | peak_states=       914 |   0.28s
+  [GPU plan] peak_states=49926, peak_buf_words=835480, free_VRAM=47.35 GB -> B_batch=129 (1 pass(es) for 129 pts)
+  [DONE] swap1_w3   L=12 cut=12 | peak_states=     49926 |   1.01s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU plan] peak_states=2173619, peak_buf_words=20211424, free_VRAM=47.04 GB -> B_batch=129 (1 pass(es) for 129 pts)
+  [DONE] swap1_w4   L=12 cut=16 | peak_states=   2173619 |  20.95s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU dry-run] growing max_states_cap -> 67108864 ...
+  [GPU plan] peak_states=47588781, peak_buf_words=263207072, free_VRAM=42.03 GB -> B_batch=9 (15 pass(es) for 129 pts)
+  [DONE] swap1_w5   L=11 cut=20 | peak_states=  47588781 | 939.63s
+[SUCCESS KAGOME N_max=44] 573 non-zero (N,m) coefficients | u_checks=126 OK | crt_checks=1764 OK | 1429.61s -> data/gpu_kagome_N44.json
+[END] lattice=kagome max_n=44 rc=0 at 11:16:03
+------------------------------------------------------------
+[START] lattice=bounce max_n=32 primes=2 at 11:16:03
+[BOUNCE N_max=32] 9 width sweeps | max_cut=24 | M_max=29 | 3 primes x 31 u-pts = 93 eval points
+  [GPU plan] peak_states=4, peak_buf_words=115, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w1   L= 5 cut= 4 | peak_states=         4 |   0.24s
+  [GPU plan] peak_states=320, peak_buf_words=5900, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w2   L= 5 cut= 8 | peak_states=       320 |   0.25s
+  [GPU plan] peak_states=15286, peak_buf_words=157545, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w3   L= 5 cut=12 | peak_states=     15286 |   0.31s
+  [GPU plan] peak_states=452680, peak_buf_words=2598150, free_VRAM=47.31 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w4   L= 5 cut=16 | peak_states=    452680 |   1.49s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU plan] peak_states=5802174, peak_buf_words=22254347, free_VRAM=46.68 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap0_w5   L= 4 cut=20 | peak_states=   5802174 |  10.62s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU dry-run] growing max_states_cap -> 67108864 ...
+  [GPU plan] peak_states=33401096, peak_buf_words=101152281, free_VRAM=44.27 GB -> B_batch=27 (4 pass(es) for 93 pts)
+  [DONE] swap0_w6   L= 4 cut=24 | peak_states=  33401096 | 115.17s
+  [GPU plan] peak_states=200, peak_buf_words=4078, free_VRAM=47.35 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap1_w1   L= 7 cut= 7 | peak_states=       200 |   0.41s
+  [GPU plan] peak_states=242512, peak_buf_words=1708982, free_VRAM=47.33 GB -> B_batch=93 (1 pass(es) for 93 pts)
+  [DONE] swap1_w2   L= 7 cut=15 | peak_states=    242512 |   0.86s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU dry-run] growing max_states_cap -> 67108864 ...
+  [GPU plan] peak_states=32392287, peak_buf_words=103300298, free_VRAM=44.31 GB -> B_batch=26 (4 pass(es) for 93 pts)
+  [DONE] swap1_w3   L= 7 cut=23 | peak_states=  32392287 |  76.45s
+[SUCCESS BOUNCE N_max=32] 338 non-zero (N,m) coefficients | u_checks=90 OK | crt_checks=900 OK | 206.90s -> data/gpu_bounce_N32.json
+[END] lattice=bounce max_n=32 rc=0 at 11:19:30
+------------------------------------------------------------
+[START] lattice=honeycomb max_n=66 primes=2 at 11:19:30
+[HONEYCOMB N_max=66] 23 width sweeps | max_cut=17 | M_max=33 | 3 primes x 35 u-pts = 105 eval points
+  [GPU plan] peak_states=1, peak_buf_words=34, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w1   L=12 cut= 3 | peak_states=         1 |   0.23s
+  [GPU plan] peak_states=4, peak_buf_words=125, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w2   L=12 cut= 4 | peak_states=         4 |   0.22s
+  [GPU plan] peak_states=18, peak_buf_words=520, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w3   L=12 cut= 5 | peak_states=        18 |   0.25s
+  [GPU plan] peak_states=66, peak_buf_words=1708, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w4   L=12 cut= 6 | peak_states=        66 |   0.25s
+  [GPU plan] peak_states=234, peak_buf_words=5446, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w5   L=12 cut= 7 | peak_states=       234 |   0.26s
+  [GPU plan] peak_states=824, peak_buf_words=17145, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w6   L=12 cut= 8 | peak_states=       824 |   0.29s
+  [GPU plan] peak_states=2908, peak_buf_words=53405, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w7   L=12 cut= 9 | peak_states=      2908 |   0.36s
+  [GPU plan] peak_states=10316, peak_buf_words=164236, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w8   L=12 cut=10 | peak_states=     10316 |   0.64s
+  [GPU plan] peak_states=36596, peak_buf_words=493044, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w9   L=11 cut=11 | peak_states=     36596 |   1.28s
+  [GPU plan] peak_states=127741, peak_buf_words=1438909, free_VRAM=47.34 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w10  L=11 cut=12 | peak_states=    127741 |   3.49s
+  [GPU plan] peak_states=434460, peak_buf_words=4025410, free_VRAM=47.31 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w11  L=11 cut=13 | peak_states=    434460 |  10.28s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU plan] peak_states=1409846, peak_buf_words=10661995, free_VRAM=47.18 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w12  L=10 cut=14 | peak_states=   1409846 |  26.87s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU plan] peak_states=4261057, peak_buf_words=26400209, free_VRAM=46.75 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap0_w13  L=10 cut=15 | peak_states=   4261057 |  74.53s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU plan] peak_states=11637486, peak_buf_words=60618186, free_VRAM=46.02 GB -> B_batch=46 (3 pass(es) for 105 pts)
+  [DONE] swap0_w14  L= 9 cut=16 | peak_states=  11637486 | 192.76s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU dry-run] growing max_states_cap -> 67108864 ...
+  [GPU plan] peak_states=28442337, peak_buf_words=128823670, free_VRAM=44.48 GB -> B_batch=21 (5 pass(es) for 105 pts)
+  [DONE] swap0_w15  L= 9 cut=17 | peak_states=  28442337 | 558.43s
+  [GPU plan] peak_states=4, peak_buf_words=125, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap1_w1   L=20 cut= 3 | peak_states=         4 |   0.40s
+  [GPU plan] peak_states=56, peak_buf_words=1481, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap1_w2   L=20 cut= 5 | peak_states=        56 |   0.26s
+  [GPU plan] peak_states=556, peak_buf_words=12089, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap1_w3   L=20 cut= 7 | peak_states=       556 |   0.29s
+  [GPU plan] peak_states=5706, peak_buf_words=96956, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap1_w4   L=20 cut= 9 | peak_states=      5706 |   0.42s
+  [GPU plan] peak_states=59892, peak_buf_words=739185, free_VRAM=47.35 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap1_w5   L=19 cut=11 | peak_states=     59892 |   1.59s
+  [GPU plan] peak_states=580147, peak_buf_words=4990240, free_VRAM=47.27 GB -> B_batch=105 (1 pass(es) for 105 pts)
+  [DONE] swap1_w6   L=19 cut=13 | peak_states=    580147 |  11.24s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU plan] peak_states=4514087, peak_buf_words=27932658, free_VRAM=46.74 GB -> B_batch=103 (2 pass(es) for 105 pts)
+  [DONE] swap1_w7   L=18 cut=15 | peak_states=   4514087 |  78.69s
+  [GPU dry-run] growing max_states_cap -> 4194304 ...
+  [GPU dry-run] growing max_states_cap -> 16777216 ...
+  [GPU dry-run] growing max_states_cap -> 67108864 ...
+  [GPU plan] peak_states=26601486, peak_buf_words=125767948, free_VRAM=44.56 GB -> B_batch=21 (5 pass(es) for 105 pts)
+  [DONE] swap1_w8   L=17 cut=17 | peak_states=  26601486 | 538.45s
+[SUCCESS HONEYCOMB N_max=66] 324 non-zero (N,m) coefficients | u_checks=96 OK | crt_checks=1088 OK | 1514.77s -> data/gpu_honeycomb_N66.json
+[END] lattice=honeycomb max_n=66 rc=0 at 11:44:45
+=== STAGE2_ALL_COMPLETE ===
+Fri Dec 11 11:44:45 AM UTC 2026

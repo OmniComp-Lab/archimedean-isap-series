@@ -1,0 +1,345 @@
+\documentclass[aps,pre,twocolumn,nofootinbib,10pt]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\title{Interacting Self-Avoiding Polygons on Regular and Frustrated Archimedean Lattices}
+
+\author{G.~Cao}
+\homepage{https://orcid.org/0009-0004-9259-835X}
+\affiliation{Independent Researcher}
+\date{December 12, 2026}
+
+\begin{abstract}
+We study the coil-to-globule $\theta$-collapse transition of two-dimensional ring polymers modeled as interacting self-avoiding polygons (ISAPs) with nearest-neighbor monomer attraction $u = e^{\beta}$ on five regular and Archimedean tilings: the square $(4^4)$, honeycomb $(6^3)$, truncated hexagonal $(3,12^2)$, Kagome $(3,6,3,6)$, and non-bipartite rhombitrihexagonal (ruby, or Bounce) $(3,4,6,4)$ lattices. An exact vertex-triangle decoration transformation maps the bivariate ISAP partition function on $(3,12^2)$ onto that of $(6^3)$, fixing the tricritical exponents at $\nu_\theta = 4/7$ and $\phi = 3/7$ and determining the $(3,12^2)$ critical locus in closed algebraic form. For the remaining tilings, we implement a planar ribbon-graph finite-lattice transfer-matrix enumeration on orthogonal supercells using future-subgraph geodesic pruning, dead-contact erasure, and 61-bit modular arithmetic with Chinese remainder reconstruction. Combined with the $(3,12^2)$ decoration expansion, computations on a single 48~GB GPU up to $4.81 \times 10^7$ frontier states determine $4{,}735$ non-zero bivariate coefficients $c_{N,m}$ to perimeters $N_{\max} = 52$ on $(4^4)$, $66$ on $(6^3)$, $135$ on $(3,12^2)$, $44$ on $(3,6,3,6)$, and $32$ on $(3,4,6,4)$. Differential-approximant and period-6 Darboux analyses, supplemented by contact cumulants and partition-function zeros in the complex $u$-plane, give connective constants $\mu_{(3,6,3,6)} = 2.56093(62)$ and $\mu_{(3,4,6,4)} = 2.563(14)$ at $u = 1$ while recovering the exact algebraic benchmarks on $(6^3)$ and $(3,12^2)$ within $0.6\sigma$. For the triangle-bearing $z = 4$ tilings, one-dimensional motif contact ceilings of $m_{\triangle,\mathrm{detour}}/N \le 1/2$ on Kagome versus $m_{\triangle,\mathrm{detour}}/N \le 1/3$ and $m_{\mathrm{ribbon}}/N \le 2/3$ on Bounce account for the non-critical Schottky-like specific-heat shoulder preceding bulk two-dimensional $\theta$-collapse.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+A flexible polymer chain in a poor solvent collapses from an extended swollen coil into a compact liquid-like globule as the temperature is lowered through the Boyle or $\theta$ point~\cite{DuplantierSaleur1987,BennettWood1998,OwczarekPrellbergBrak1993}. On a lattice, this tricritical transition is modeled microscopically by the interacting self-avoiding walk (ISAW) or its closed-ring counterpart, the interacting self-avoiding polygon (ISAP), in which each polygon of perimeter $N$ carries a Boltzmann factor $u^m = e^{\beta m}$ counting nearest-neighbor lattice bonds $m$ between non-consecutive visited monomers. In the high-temperature swollen regime $u < u_\theta$, excluded-volume repulsion governs the large-scale geometry and two-dimensional ring sizes follow the Nienhuis $\mathrm{O}(n=0)$ Flory exponent $\nu_{\mathrm{SAW}} = 3/4$~\cite{Nienhuis1982,BloteNienhuis1989}. The partition function per lattice unit cell then grows asymptotically as
+\begin{equation}
+  Z_N(u) = \sum_{m=0}^{M_{\max}(N)} c_{N,m}\, u^m \sim A(u)\, \mu(u)^N\, N^{\alpha - 3},
+  \label{eq:asymptotic_zn}
+\end{equation}
+where hyperscaling sets $2 - \alpha = d\nu = 3/2$ and hence $\alpha - 3 = -5/2$. At the tricritical fugacity $u = u_\theta$, two-body monomer attraction balances excluded-volume repulsion; Coulomb-gas arguments and hexagonal-lattice percolation hull mappings give the exact two-dimensional Duplantier--Saleur exponents~\cite{DuplantierSaleur1987}
+\begin{equation}
+  \nu_\theta = \frac{4}{7}, \qquad \phi = \frac{3}{7}, \qquad 2 - \alpha_\theta = 2\nu_\theta = \frac{8}{7},
+  \label{eq:duplantier_saleur}
+\end{equation}
+whereas for $u > u_\theta$ the collapsed droplet acquires a stretched-exponential boundary surface tension $Z_N(u) \sim \mu(u)^N \exp[-\sigma(u) N^{1/2}] N^{-g}$~\cite{OwczarekPrellbergBrak1993,BrakOwczarekPrellberg1994}.
+
+Even on regular bipartite lattices, early exact ISAP series up to $N = 28$ by Maes and Vanderzande~\cite{MaesVanderzande1990} and subsequent studies of interacting loop models, the $\theta$--$\theta'$ universality puzzle, and compact-polymer phases~\cite{BloteNienhuis1989,VanderzandeStellaSeno1991,BennettWood1998,JacobsenKondev1998} demonstrated that strong finite-size crossover effects and competing local motifs can mask asymptotic tricritical exponents. Meanwhile, whether geometric frustration, non-bipartiteness, and short-cycle motifs on semiregular Archimedean tilings alter the $\theta$-point universality class or generate precursor pseudotransitions has remained largely unexplored by exact series because prior enumerations on Kagome $(3,6,3,6)$ and other Archimedean lattices focused on unweighted walks and polygons at $u = 1$~\cite{JensenGuttmannArchimedean1998,Jensen2004,Alm2005}. In that unweighted regime, symmetry-reduced distributed-CPU implementations of the finite-lattice method (FLM) have reached perimeter $N = 130$ on the square lattice~\cite{JensenGuttmann1999,ClisbyJensen2012}, and transfer-matrix eigenvalue methods provide rigorous connective-constant bounds across all eleven Archimedean tilings~\cite{Alm2005}. Extending exact \emph{bivariate} ISAP enumerations $c_{N,m}$ to frustrated Archimedean tilings such as $(3,12^2)$, Kagome $(3,6,3,6)$, and the non-bipartite rhombitrihexagonal $(3,4,6,4)$ lattice with Gr\"unbaum--Shephard vertex configuration $(3.4.6.4)$ shown in Fig.~\ref{fig:lattices}(d), also known as the ruby or Bounce lattice and referred to concisely as Bounce below, encounters two distinct difficulties. First, recording non-bonded contacts across the transfer-matrix cut-line requires separating visited from unvisited empty edges, enlarging the frontier state alphabet from three connectivity states to four and precluding several unweighted three-state symmetry reductions. Second, propagating dense bivariate polynomials $\sum_{n,m} c_{n,m} x^n u^m$ in multiprecision integer arithmetic demands large random-access memory footprints on conventional CPU clusters.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig1_lattices.pdf}
+  \caption{\label{fig:lattices}Euclidean embeddings of the four non-square two-dimensional lattices studied here, drawn with unit lattice bond length: (a) honeycomb $(6^3)$, (b) truncated hexagonal ``star'' $(3,12^2)$, (c) Kagome $(3,6,3,6)$, and (d) non-bipartite Bounce $(3,4,6,4)$ tilings. In each panel, a representative interacting self-avoiding polygon of perimeter $N$ is drawn with bold blue bonds and filled monomer circles, and nearest-neighbor non-bonded monomer contacts $m$ are shown as crimson dashed lines.}
+\end{figure*}
+
+Here we combine exact graph decoration relations with a modular GPU finite-lattice transfer-matrix formulation to obtain bivariate ISAP series across regular and frustrated Archimedean geometries. Modular prime evaluation with Chinese remainder reconstruction is standard in unweighted CPU FLM enumerations~\cite{ClisbyJensen2012}. Although a single 48~GB GPU cannot match the perimeter reach of distributed unweighted CPU calculations at $u = 1$ on $(4^4)$~\cite{ClisbyJensen2012}, evaluating the contact fugacity $u$ pointwise over 61-bit Montgomery primes~\cite{Montgomery1985} converts bivariate polynomial propagation into coalesced scalar sweeps on the device. Related modular GPU strategies have been applied to parallel series expansions for the two-dimensional Ising model in a field~\cite{Meissner2023}, and the present formulation applies uniformly to oblique, frustrated, and non-bipartite unit cells. Paired with an analytical solution of the $(3,12^2)$ decoration mapping from $(6^3)$~\cite{DuminilCopinSmirnov2012}, this yields exact bivariate series to $N_{\max} = 52$ on $(4^4)$, $66$ on $(6^3)$, $135$ on $(3,12^2)$, $44$ on $(3,6,3,6)$, and $32$ on $(3,4,6,4)$, separating local frustrated excitations from bulk $\theta$-collapse.
+
+In Sec.~\ref{sec:models} we define the five lattice embeddings, establish the planar Euler contact bound $M_{\max}(N) \le N - 3$ on the $z = 4$ tilings, prove the bivariate decoration equivalence between $(3,12^2)$ and $(6^3)$ in Theorem~\ref{thm:star_decoration} and Corollary~\ref{cor:star_props}, and derive the hierarchy of one-dimensional motif contact ceilings on Kagome and Bounce in Proposition~\ref{prop:local_bounds} and Remark~\ref{rem:closed_ribbon}. Section~\ref{sec:algorithm} describes the orthogonal supercell decomposition, future-subgraph geodesic pruning, pre-merge erasure of dead contact states, and modular GPU verification checks. Section~\ref{sec:results} presents the differential-approximant, period-6 Darboux, cumulant, and complex Fisher-zero analyses, showing how triangle detours and double-stranded ribbons produce a finite-size Schottky shoulder below the macroscopic $\theta$ point. Concluding remarks appear in Sec.~\ref{sec:conclusion}, and exact enumeration tables are collected in Appendix~\ref{app:tables}.
+
+\section{Lattice Geometries and Exact Analytical Results}
+\label{sec:models}
+
+\subsection{Bivariate Generating Functions and Contact Upper Bounds}
+
+Let $\Lambda = (\mathcal{V}, \mathcal{E})$ be an infinite two-dimensional periodic planar graph with Bravais vectors $\bm{u}_1, \bm{u}_2 \in \mathbb{R}^2$ and $N_{\mathrm{b}}$ basis vertices per primitive unit cell: $N_{\mathrm{b}} = 1$ for square $(4^4)$, $N_{\mathrm{b}} = 2$ for honeycomb $(6^3)$, $N_{\mathrm{b}} = 3$ for Kagome $(3,6,3,6)$, and $N_{\mathrm{b}} = 6$ for $(3,12^2)$ and Bounce $(3,4,6,4)$, with the four non-square tilings illustrated in Fig.~\ref{fig:lattices}. Every lattice bond $(v,w) \in \mathcal{E}$ has unit Euclidean length $|\bm{r}_v - \bm{r}_w| = 1$.
+
+An unrooted self-avoiding polygon $P \subset \Lambda$ of perimeter $N \ge 3$ is a simple connected cycle with $|V(P)| = |E(P)| = N$. Its number of non-bonded nearest-neighbor contacts is the count of induced lattice edges not belonging to $P$:
+\begin{equation}
+  m(P) = \bigl|\{(v,w) \in \mathcal{E} : v \in V(P),\, w \in V(P)\}\bigr| - N.
+  \label{eq:contact_def}
+\end{equation}
+Identifying polygons equivalent under Bravais translations $\mathbb{Z}\bm{u}_1 \oplus \mathbb{Z}\bm{u}_2$, let $c_{N,m}^{(\Lambda)} \in \mathbb{Z}_{\ge 0}$ denote the number of translational equivalence classes of polygons of perimeter $N$ with $m$ contacts per primitive unit cell. The bivariate ISAP generating function is
+\begin{equation}
+  P_\Lambda(x, u) = \sum_{N \ge 3} \sum_{m=0}^{M_{\max}(N)} c_{N,m}^{(\Lambda)}\, x^N u^m = \sum_{N \ge 3} Z_N^{(\Lambda)}(u)\, x^N,
+  \label{eq:bivariate_gf}
+\end{equation}
+where $x$ is the monomer fugacity and $u = e^{\beta}$ is the contact fugacity at dimensionless inverse temperature $\beta = \epsilon / k_B T$ for attractive contact energy $-\epsilon < 0$.
+
+Sharp upper bounds on $M_{\max}(N)$ determine the number of evaluation nodes needed for exact Newton interpolation in $u$. For the $z = 3$ lattices $(6^3)$ and $(3,12^2)$, every vertex of a simple cycle $P$ uses two cycle edges and has at most one unused incident lattice bond, so $2m(P) \le N$ and $M_{\max}(N) \le \lfloor N/2 \rfloor$. In the $z = 4$ tilings $(4^4)$, $(3,6,3,6)$, and $(3,4,6,4)$, set $S = V(P)$ with $|S| = N \ge 3$, and let $\partial S \subset \mathcal{E}$ be the set of edges between $S$ and $\mathcal{V}\setminus S$, whence $4N = 2(N + m(P)) + |\partial S|$ and $m(P) = N - \frac{1}{2}|\partial S|$. Let $U_\infty$ be the unbounded face of the connected planar subgraph $H = \Lambda[S]$, and let $\tilde{S} \supseteq S$ adjoin all lattice vertices enclosed in $\mathbb{R}^2 \setminus U_\infty$. By planarity of $\Lambda$, no edge crosses $\partial U_\infty \subseteq H$, giving $\partial \tilde{S} \subseteq \partial S$ and $|\partial S| \ge |\partial \tilde{S}|$. Since $H$ contains the simple cycle $P$, the filled subgraph $\tilde{H} = \Lambda[\tilde{S}]$ is connected with outer facial walk length $B \ge 3$ and elementary bounded 3-, 4-, and 6-gon faces counted by $F_3, F_4, F_6$. Combining face-edge incidence $2\tilde{E} = B + 3F_3 + 4F_4 + 6F_6$ with Euler's relation $\tilde{V} - \tilde{E} + F_3 + F_4 + F_6 = 1$ gives $|\partial\tilde{S}| = 4\tilde{V} - 2\tilde{E} = 4 + B - (F_3 - 2F_6)$. The square lattice $(4^4)$ has $F_3 = F_6 = 0$, whereas in $(3,6,3,6)$ every triangle edge borders either $U_\infty$ or an enclosed 6-gon, giving $3F_3 \le B + 6F_6$. In $(3,4,6,4)$, triangle edges border $U_\infty$ or enclosed 4-gons, so $3F_3 \le b_3 + 2F_4$, while the opposite pair of edges of each enclosed 4-gon borders $U_\infty$ or enclosed 6-gons, giving $2F_4 \le b_4 + 6F_6$ with disjoint boundary incidences $b_3 + b_4 \le B$; eliminating $F_4$ again yields $3F_3 \le B + 6F_6$. Thus $F_3 - 2F_6 \le \frac{1}{3}B$ across all three tilings, and
+\begin{equation}
+  |\partial S| \ge |\partial\tilde{S}| \ge 4 + \frac{2}{3}B \ge 6 \quad\Longrightarrow\quad M_{\max}(N) \le N - 3.
+  \label{eq:mmax_euler}
+\end{equation}
+
+\subsection{Bivariate Vertex-Triangle Decoration Equivalence}
+
+The truncated hexagonal ``star'' lattice $(3,12^2)$ shown in Fig.~\ref{fig:lattices}(b) is obtained from the honeycomb lattice $(6^3)$ of Fig.~\ref{fig:lattices}(a) by replacing each degree-3 vertex $v$ of $(6^3)$ with a triangle $\triangle_v = (v_1, v_2, v_3)$ joined to its three neighboring triangles by inter-triangle edges. Whereas the unweighted substitution $x \mapsto x^2 + x^3$ at $u = 1$ is standard~\cite{JensenGuttmannArchimedean1998}, monomer attraction $u \ne 1$ couples internal triangle detours to inter-triangle contacts, since an unused inter-triangle bond $(v_3, w_3)$ acquires weight $u$ if and only if both $\triangle_v$ and $\triangle_w$ visit their third corners $v_3$ and $w_3$. Even so, the three-fold coordination of $(6^3)$ decouples these contact pairs algebraically.
+
+\begin{theorem}
+\label{thm:star_decoration}
+Per primitive honeycomb unit cell comprising two $(6^3)$ vertices and six $(3,12^2)$ vertices, the bivariate ISAP generating functions of $(3,12^2)$ and $(6^3)$ satisfy
+\begin{equation}
+  P_{(3,12^2)}(x, u) = 2x^3 + P_{(6^3)}\!\bigl(\tilde{x}(x,u),\; \tilde{u}(x,u)\bigr),
+  \label{eq:thm_star}
+\end{equation}
+with renormalized step and contact fugacities
+\begin{equation}
+  \tilde{x}(x,u) = x^2(1 + ux), \qquad \tilde{u}(x,u) = \frac{1 + 2ux + u^3 x^2}{(1 + ux)^2}.
+  \label{eq:thm_mappings}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Every simple cycle $P$ on $(3,12^2)$ is either one of the two isolated 3-cycles $\triangle_v$ per unit cell, each having $N = 3$ and $m = 0$ and contributing $2x^3$ in total, or a simple cycle of perimeter $N > 3$ visiting at least two triangles. Because each $\triangle_v$ is incident to only three external inter-triangle edges and $P$ must enter and leave every visited $\triangle_v$ an even number of times, $P$ traverses two external inter-triangle edges at each visited $\triangle_v$ in a single connected subpath. Contracting each $\triangle_v \mapsto v$ therefore produces a connected 2-regular subgraph, hence a unique simple cycle $C$ on $(6^3)$ of even length $N_{\mathrm{HC}} \ge 6$ with $M_{\mathrm{HC}}$ non-bonded contacts on $(6^3)$.
+
+Because $(6^3)$ has coordination $z = 3$ and $C$ consumes two incident edges at every $v \in V(C)$, each visited honeycomb vertex has a single unused incident honeycomb edge. The $M_{\mathrm{HC}}$ non-bonded contact edges of $C$ on $(6^3)$ are therefore pairwise vertex-disjoint, partitioning $V(C)$ into $M_{\mathrm{HC}}$ disjoint contact pairs $(v,w)$ and $N_{\mathrm{HC}} - 2M_{\mathrm{HC}}$ unpaired vertices.
+
+At any visited triangle $\triangle_v$ entered at $v_1$ and exited at $v_2$, the polygon on $(3,12^2)$ either (i) takes the direct edge $v_1 \to v_2$ of weight $x$, adding one step and zero intra-triangle contacts while leaving $v_3$ unvisited, or (ii) takes the two-step detour $v_1 \to v_3 \to v_2$ of weight $ux^2$, visiting $v_3$ and gaining one intra-triangle contact across the unused chord $(v_1,v_2)$. For each of the $N_{\mathrm{HC}} - 2M_{\mathrm{HC}}$ unpaired triangles, the external neighbor of $v_3$ lies outside $V(C)$, so summing both local routes gives $x + ux^2 = x(1+ux)$. For each of the $M_{\mathrm{HC}}$ disjoint contact pairs $(v,w)$ joined by $(v_3, w_3)$, an extra inter-triangle contact factor $u$ occurs if and only if both $\triangle_v$ and $\triangle_w$ follow route (ii), yielding the pair factor
+\begin{equation}
+  x\cdot x + 2\,x(ux^2) + (ux^2)(ux^2)\,u = x^2\bigl(1 + 2ux + u^3 x^2\bigr).
+\end{equation}
+Multiplying by $x^{N_{\mathrm{HC}}}$ from the $N_{\mathrm{HC}}$ inter-triangle cycle bonds gives total weight
+\begin{align}
+  &x^{N_{\mathrm{HC}}} \bigl[x(1+ux)\bigr]^{N_{\mathrm{HC}} - 2M_{\mathrm{HC}}} \bigl[x^2(1 + 2ux + u^3 x^2)\bigr]^{M_{\mathrm{HC}}} \nonumber\\
+  &\qquad = \bigl[x^2(1+ux)\bigr]^{N_{\mathrm{HC}}} \left[\frac{1 + 2ux + u^3 x^2}{(1+ux)^2}\right]^{M_{\mathrm{HC}}},
+\end{align}
+and summing over $(C, N_{\mathrm{HC}}, M_{\mathrm{HC}})$ yields Eq.~\eqref{eq:thm_star}.
+\end{proof}
+
+Direct comparison against brute-force graph enumeration on $(3,12^2)$ up to $N = 24$ confirms Eq.~\eqref{eq:thm_star} across all bivariate coefficients. Three consequences follow immediately from Theorem~\ref{thm:star_decoration}.
+
+\begin{corollary}
+\label{cor:star_props}
+Under the decoration mapping~\eqref{eq:thm_mappings}:
+\begin{enumerate}
+  \item[(i)] At $u = 1$, where $\tilde{u} = 1$, substituting $\tilde{x}_c^{(6^3)}(1) = 1/\sqrt{2+\sqrt{2}}$~\cite{DuminilCopinSmirnov2012} identifies $\mu_{(3,12^2)} = 1/x_c$ as the unique positive root of $\mu^3 - \sqrt{2+\sqrt{2}}(\mu+1) = 0$, namely $\mu_{(3,12^2)} = 1.711041296845\dots$.
+  \item[(ii)] The Jacobian determinant of $(\tilde{x},\tilde{u})$ with respect to $(x,u)$,
+  \begin{equation}
+    \det\frac{\partial(\tilde{x},\tilde{u})}{\partial(x,u)} = \frac{u x^3\bigl[2(3u - 2) + u(9u - 4)x + 3u^3 x^2\bigr]}{(1 + ux)^3},
+    \label{eq:star_jacobian}
+  \end{equation}
+  is strictly positive for all $x > 0$ and $u > 2/3$. For $x > 0$ and $u > 0$, setting $t = ux > 0$ gives $\tilde{u}(x,u) - 1 = (u-1)t^2/(1+t)^2$ and $u - \tilde{u}(x,u) = (u-1)(1+2t)/(1+t)^2$, so $\tilde{u}(x,u) \le 1$ when $u \le 1$ and $1 < \tilde{u}(x,u) < u$ when $u > 1$. Along the critical curve $x_c(u)^2[1 + u x_c(u)] = \tilde{x}_c^{(6^3)}(\tilde{u})$ for $u > 1$, combining $\tilde{u} < u$ with $Z_N^{(6^3)}(\tilde{u}) \le Z_N^{(6^3)}(1)\tilde{u}^{N/2}$ yields $t^2(1+t)/u^2 = \tilde{x}_c^{(6^3)}(\tilde{u}) \ge \tilde{x}_c^{(6^3)}(1) u^{-1/2}$, whence $t = u x_c(u) \to \infty$ and $\tilde{u}(x_c(u), u) \sim u \to \infty$ as $u \to \infty$; furthermore, at $\tilde{u}(x_\theta,u_\theta) = \tilde{u}_\theta^{(6^3)} > 1$, the bound $\tilde{u} < u$ ensures $u_\theta > \tilde{u}_\theta^{(6^3)} > 1 > 2/3$. Because the mapping is locally diffeomorphic throughout this region and sweeps the full honeycomb collapse trajectory, $(3,12^2)$ shares the Duplantier--Saleur tricritical exponents $\nu_\theta = 4/7$ and $\phi = 3/7$ of $(6^3)$, and setting $t = u_\theta x_\theta > 0$ reduces Eqs.~\eqref{eq:thm_mappings} at $(\tilde{x}_\theta^{(6^3)}, \tilde{u}_\theta^{(6^3)})$ to
+  \begin{equation}
+    1 + 2t + \frac{t^3\sqrt{1+t}}{\sqrt{\tilde{x}_\theta^{(6^3)}}} = \tilde{u}_\theta^{(6^3)}(1+t)^2.
+    \label{eq:star_theta_map}
+  \end{equation}
+  Dividing Eq.~\eqref{eq:star_theta_map} by $t^2 > 0$ gives $t\sqrt{(1+t)/\tilde{x}_\theta^{(6^3)}} - \tilde{u}_\theta^{(6^3)} - (\tilde{u}_\theta^{(6^3)} - 1)(2t^{-1} + t^{-2}) = 0$, whose left-hand side increases strictly from $-\infty$ to $+\infty$ on $(0,\infty)$ for any $\tilde{u}_\theta^{(6^3)} > 1$, guaranteeing a unique positive root $t > 0$ and a unique critical point $(x_\theta, u_\theta)$.
+  \item[(iii)] Exact knowledge of $c_{N,M}^{(6^3)}$ for even $N \le N_{\mathrm{HC}}$ determines $c_{n,m}^{(3,12^2)}$ without truncation error for all $n \le 2N_{\mathrm{HC}} + 3$, since the next honeycomb perimeter $N_{\mathrm{HC}} + 2$ first contributes at order $x^{2N_{\mathrm{HC}}+4}$; in particular, because $p_8^{(6^3)} = 0$ separates the $N_{\mathrm{HC}} = 6$ span $n \in [12,18]$ from the $N_{\mathrm{HC}} = 10$ span $n \in [20,30]$, perimeter $n = 19$ vanishes identically ($p_{19}^{(3,12^2)} = 0$).
+\end{enumerate}
+\end{corollary}
+
+\subsection{Local Triangle Detours and Hairpin Ribbons on \texorpdfstring{$z=4$}{z=4} Lattices}
+
+For the $z = 4$ triangle-bearing lattices Kagome $(3,6,3,6)$ and Bounce $(3,4,6,4)$, the contact-pair disjointness behind Theorem~\ref{thm:star_decoration} fails because elementary 3-gons share vertices on Kagome and share 4-gons on Bounce. Prior to bulk two-dimensional collapse, thermal excitations populate local one-dimensional triangle-detour and double-stranded ribbon motifs with distinct contact ceilings.
+
+\begin{proposition}
+\label{prop:local_bounds}
+Let $P$ be a self-avoiding polygon of perimeter $N > 3$, and let $m_{\triangle,\mathrm{detour}}$ denote the number of non-bonded contacts of $P$ belonging to elementary 3-gons:
+\begin{enumerate}
+  \item[(i)] On Kagome $(3,6,3,6)$, if $P$ is single-pass on triangles in the sense that $P \cap \triangle$ is connected for every elementary 3-gon $\triangle$, then $m(P) = m_{\triangle,\mathrm{detour}}$ and
+  \begin{equation}
+    \frac{m_{\triangle,\mathrm{detour}}}{N} \le \frac{1}{2},
+    \label{eq:half_bound}
+  \end{equation}
+  with equality when every edge of $P$ belongs to a two-edge triangle detour, as realized at $N = 12, m = 6$.
+  \item[(ii)] On Bounce $(3,4,6,4)$, if $P \cap \triangle$ is connected for every elementary 3-gon $\triangle$, then
+  \begin{equation}
+    \frac{m_{\triangle,\mathrm{detour}}}{N} \le \frac{1}{3},
+    \label{eq:third_bound}
+  \end{equation}
+  and hence $m(P)/N \le 1/3$ whenever $P$ has no non-bonded inter-triangle contacts across 4-gons or 6-gons, with equality realized at $N = 6, m = 2$.
+  \item[(iii)] On Bounce $(3,4,6,4)$, any simple cycle $P$ with vertex set $\bigcup_{i=1}^k V(\triangle_i)$ along an open chordless chain of $k \ge 2$ elementary 3-gons $\triangle_1,\dots,\triangle_k$ bridged sequentially across $k - 1$ 4-gons, with no lattice edge between $\triangle_i$ and $\triangle_j$ for $|i - j| \ge 2$, has perimeter $N = 3k$ and $m_{\mathrm{ribbon}} = 2k - 2$ contacts, satisfying
+  \begin{equation}
+    \frac{m_{\mathrm{ribbon}}}{N} = \frac{2}{3} - \frac{2}{N} < \frac{2}{3}.
+    \label{eq:ribbon_bound}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose $N > 3$ and $P \cap \triangle = \bigl(V(P)\cap V(\triangle),\, E(P)\cap E(\triangle)\bigr)$ is connected for every elementary 3-gon $\triangle$. If $|V(P)\cap V(\triangle)| \le 1$, $\triangle$ contains no contact of $P$; if $|V(P)\cap V(\triangle)| = 2$, connectedness of $P \cap \triangle$ places the edge between those two vertices in $E(P)$, giving zero contacts in $\triangle$; and if $|V(P)\cap V(\triangle)| = 3$, then $N > 3$ rules out $E(\triangle) \subseteq E(P)$ while connectedness forces $|E(P)\cap E(\triangle)| = 2$, leaving one intra-triangle chord in $E(\triangle)\setminus E(P)$. In $(3,6,3,6)$, every lattice edge borders one 3-gon and one 6-gon, so $\mathcal{E}$ partitions into the edge sets of elementary 3-gons; thus $m(P) = m_{\triangle,\mathrm{detour}}$, and $r$ two-edge triangle detours satisfy $2r \le N$ and $m_{\triangle,\mathrm{detour}} = r \le N/2$, proving Eq.~\eqref{eq:half_bound}. In $(3,4,6,4)$, each vertex belongs to a unique 3-gon, so elementary 3-gons are pairwise vertex-disjoint. Any $r \ge 1$ two-edge triangle detours along $P$ are therefore separated by at least $r$ inter-triangle cycle edges, giving $N \ge 3r$ and $m_{\triangle,\mathrm{detour}} = r \le N/3$. When $P$ has no non-bonded inter-triangle contacts, equality $N = 3r$ forces both inter-triangle edges of a bridging 4-gon to belong to $E(P)$, closing the unique $N = 6, m = 2$ cycle ($r = 2$), whereas for $N > 6$ consecutive detoured triangles are separated by at least two inter-triangle edges ($m(P)/N \le 1/4$, first attained at $N = 24, m = 6$). For part~(iii), vertex disjointness of $\triangle_1,\dots,\triangle_k$ gives $|V(P)| = N = 3k$, and induction on $k \ge 2$ yields a unique Hamiltonian cycle on $\bigcup_{i=1}^k V(\triangle_i)$ by replacing the cycle edge of $\triangle_{k-1}$ bordering the $(k-1)$-th 4-gon with the four-edge detour across that 4-gon and around $\triangle_k$; each $\triangle_i$ induces three triangle edges, each of the $k - 1$ bridging 4-gons induces two inter-triangle edges, and chordlessness excludes edges between non-consecutive triangles, so $|E(\Lambda[V(P)])| = 5k - 2$ and $m_{\mathrm{ribbon}} = 2k - 2$.
+\end{proof}
+
+\begin{remark}
+\label{rem:closed_ribbon}
+Relaxing the single-pass condition in Proposition~\ref{prop:local_bounds}(i) on Kagome allows a separate strand of $P$ to visit the third corner of a triangle already traversed by one cycle edge, yielding two contacts inside a single 3-gon and exceeding $m/N = 1/2$ once two-dimensional multi-hexagon contacts form, first realized at $N = 17, m = 9$. On Bounce, closing the chain of Proposition~\ref{prop:local_bounds}(iii) into a \emph{chordless} hollow ring of $k$ triangles bridged by $k$ 4-gons around unvisited interior cells induces $5k$ edges and attains the upper limit $m_{\mathrm{ribbon}}/N = 2k/(3k) = 2/3$, with minimal examples at $k = 6$ ($N = 18, m = 12$) around a single hexagon and at $k = 18$ around a seven-hexagon cluster; by contrast, a non-chordless ring such as $k = 10$ ($N = 30$) around two adjacent hexagons shares an interior bridging 4-gon chord whose cross-hexagon contacts enter the two-dimensional regime, raising the exact maximum to $M_{\max}(30) = 22 > 20$. Across all $z = 4$ tilings, a compact two-dimensional globule approaches $m_{\mathrm{glob}}/N = 1 - O(N^{-1/2})$ at large $N$. As shown in Sec.~\ref{sec:results}, thermal activation of these one-dimensional detour and ribbon modes produces a low-temperature Schottky-like specific-heat shoulder before bulk two-dimensional $\theta$-collapse.
+\end{remark}
+
+\section{Finite-Lattice Transfer Matrix and Modular GPU Implementation}
+\label{sec:algorithm}
+
+\subsection{Orthogonal Supercells and 2D Inclusion--Exclusion}
+
+In oblique $60^\circ$ Bravais coordinates $(\bm{u}_1, \bm{u}_2)$, narrow polygons oriented along the short rhombus diagonal $\bm{u}_2 - \bm{u}_1$ span $w \sim N/4$ cells in both coordinates simultaneously, losing the half-width advantage of the finite-lattice method~\cite{Enting1980,ClisbyJensen2012}. On $(6^3)$, $(3,6,3,6)$, and $(3,4,6,4)$, we restore rectangular aspect ratios by working with $90^\circ$ orthogonal supercells $\bm{U}_x = (L_x, 0)$ and $\bm{U}_y = 2\bm{u}_2 - \bm{u}_1 = (0, L_y)$ containing $M_{\mathrm{cell}} = 2$ primitive unit cells, whereas $M_{\mathrm{cell}} = 1$ on $(4^4)$.
+
+Let $G(w,l)$ be the induced subgraph of $\Lambda$ on the $w \times l$ grid of orthogonal supercells $\{0,\dots,w-1\} \times \{0,\dots,l-1\}$. Because $G(w,l)$ is an induced subgraph and contacts~\eqref{eq:contact_def} depend only on $V(P)$, every polygon $P$ with supercell bounding-box spans $(w_0, l_0) \le (w,l)$ embeds in $G(w,l)$ with multiplicity $(w - w_0 + 1)(l - l_0 + 1)$ and unaltered contact count $m(P)$. Taking the two-dimensional second finite difference $\Delta_w^2 \Delta_l^2$ isolates polygons that span the full $w \times l$ box:
+\begin{equation}
+  P_\Lambda(x,u) = \frac{1}{M_{\mathrm{cell}}} \sum_{(w,l) \in \mathcal{S}} \Delta_w^2 \Delta_l^2 Z_{\mathrm{box}}(w, l) \bmod x^{N_{\max}+1},
+  \label{eq:flm_2d_diff}
+\end{equation}
+where $\Delta_w^2 f(w) = f(w) - 2f(w-1) + f(w-2)$ and $Z_{\mathrm{box}}(w,l) = 0$ for $w \le 0$ or $l \le 0$. Because every bond has unit Euclidean length, $\mathcal{S}(N_{\max})$ retains only boxes $(w,l)$ satisfying $2\sqrt{\Delta X^2 + \Delta Y^2} \le N_{\max}$ on the hexagonal-symmetry lattices and the sharper Manhattan bound $2(\Delta X + \Delta Y) \le N_{\max}$ on $(4^4)$, where $\Delta X = \max[0,(w-1)L_x - \delta_x]$, $\Delta Y = \max[0,(l-1)L_y - \delta_y]$, and $(\delta_x,\delta_y)$ is the intra-supercell basis span. For each $(w,l) \in \mathcal{S}(N_{\max})$, the transfer sweep runs along whichever axis gives the smaller frontier cutwidth $\min(K_x(w), K_y(l))$, accumulating $l = 1,\dots,L_{\max}(w)$ in one pass.
+
+\subsection{Planar Ribbon-Graph Frontier, Geodesic Pruning, and Dead-Contact Erasure}
+
+Ordering the vertices $v_0, v_1, \dots, v_{|V|-1}$ of $G(w,l)$ row by row and left to right defines planar Jordan cut-lines intersecting $F_t \le 31$ active lattice edges $(u_i, w_i)$ with $u_i < t \le w_i$. Each frontier edge slot $i \in \{0,\dots,F_t-1\}$ carries a 2-bit state $s_i \in \{0,1,2,3\}$ packed into bits $0\dots 61$ of a single 64-bit word $\sigma \in \texttt{uint64\_t}$, reserving the all-ones word $2^{64}-1$ as the empty hash-table key sentinel. Here $s_i = 0$ marks an empty edge whose past endpoint $u_i$ was unvisited; $s_i = 1$ and $s_i = 2$ mark matched opening and closing loop ends ordered without crossings around the planar ribbon vertex; and $s_i = 3$ marks an empty edge whose past endpoint $u_i$ was visited, recording a potential nearest-neighbor contact if $w_i$ is occupied later. At vertex $v_t$, its $d_{\mathrm{in}}$ incoming frontier edges occupy contiguous 2-bit frontier slots $p,\dots,p+d_{\mathrm{in}}-1$ of $\sigma$, which branch-free bitwise operations splice out and replace with its $d_{\mathrm{out}}$ outgoing edges. Whenever $v_t$ is visited, unbonded incoming slots in state $3$ each contribute a factor $u$ and unbonded outgoing slots are set to $3$.
+
+To curtail the $O(4^{F_t})$ growth of the frontier state space, we precompute breadth-first geodesic distances $d_{\mathrm{fut}}(w_a, w_b)$ within the future subgraph $G[\{v_{t+1},\dots,v_{|V|-1}\}]$ among the at most $31$ frontier target vertices and cache the resulting distance table in on-chip shared memory. At each vertex transition, partial configurations are first pruned by future-subgraph geodesic completion. For a candidate successor state $\sigma'$ having $2k \ge 2$ active loop ends at future vertices $w_{i_1},\dots,w_{i_{2k}}$, closing all $k$ open arcs into a single simple cycle requires at least $n_{\mathrm{rem}}(\sigma') = d_{\mathrm{fut}}(w_{i_1}, w_{i_2})$ future edges when $k = 1$, and for $k \ge 2$,
+\begin{equation}
+  n_{\mathrm{rem}}(\sigma') = \left\lceil \frac{1}{2}\sum_{r=1}^{2k} \min_{\substack{s \ne r \\ s \ne \mathrm{partner}(r)}} d_{\mathrm{fut}}(w_{i_r}, w_{i_s}) \right\rceil.
+  \label{eq:geodesic_lb}
+\end{equation}
+Any transition branch whose candidate minimum degree $n_{\mathrm{cand}} = n_{\min}(\sigma) + \Delta n$ satisfies $n_{\mathrm{cand}} + n_{\mathrm{rem}}(\sigma') > N_{\max}$ cannot close within perimeter $N_{\max}$ and is discarded.
+
+In addition, unreachable contact markers $s_j = 3$ are erased prior to hash-table insertion. Using the branch's candidate minimum degree $n_{\mathrm{cand}} = n_{\min}(\sigma) + \Delta n$, each slot $j$ in state $3$ targeting future vertex $w_j$ is tested before canonical key merging. Because $s_j = 3$ alters future weights only if the polygon subsequently visits $w_j$, routing the cycle through $w_j$ to two active loop ends requires at least $d_1(w_j) + d_2(w_j)$ future steps, where $d_1(w_j)$ and $d_2(w_j)$ are the two shortest future-subgraph distances from $w_j$ to the $2k$ active loop-end slots, counted with slot multiplicity. Whenever $n_{\mathrm{cand}} + d_1(w_j) + d_2(w_j) > N_{\max}$, or whenever the remaining future degree of $w_j$ plus its active incident frontier bonds is less than $2$, vertex $w_j$ cannot be visited in any valid completion of perimeter at most $N_{\max}$ along that branch; resetting $s_j \leftarrow 0$ before hash-table insertion is therefore exact and merges large classes of equivalent states.
+
+\begin{table}[t]
+\caption{\label{tab:gpu_perf}Summary of GPU bivariate ISAP enumerations on a single 48~GB NVIDIA L20 GPU. Here $K_{\max}$ denotes the maximum frontier cutwidth, $S_{\mathrm{peak}}$ the peak simultaneous pruned frontier states, and $|\mathcal{C}|$ the count of non-zero bivariate coefficients $c_{N,m}$. Series on $(3,12^2)$ follow analytically from $(6^3)$ via Theorem~\ref{thm:star_decoration}.}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{lrrrrr}
+Lattice & $N_{\max}$ & $K_{\max}$ & $S_{\mathrm{peak}}$ & $|\mathcal{C}|$ & Time \\
+\colrule
+Square $(4^4)$     &  52 & 14 & $1.00\!\times\!10^7$ &   458 &  4.8m \\
+Honeycomb $(6^3)$  &  66 & 17 & $2.84\!\times\!10^7$ &   324 & 25.2m \\
+Star $(3,12^2)$    & 135 & --- & Theorem~\ref{thm:star_decoration} & 3,042 & $<\!0.1$m \\
+Kagome $(3,6,3,6)$ &  44 & 21 & $4.81\!\times\!10^7$ &   573 & 23.8m \\
+Bounce $(3,4,6,4)$ &  32 & 24 & $3.34\!\times\!10^7$ &   338 &  3.4m \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Variable Degree Windows, \texttt{Mont64} Arithmetic, and Consistency Checks}
+
+On the GPU, each vertex step $t$ proceeds in two lock-free CUDA stages. In the symbolic stage, threads insert canonicalized successor keys $\sigma'$ into an open-addressed 64-bit hash table via $\texttt{atomicCAS}$ and record each state's minimum arrived degree $n_{\min}(\sigma')$ via $\texttt{atomicMin}$. On non-bipartite tilings, an active state with $n_{\min}(\sigma') \le N_{\max} - n_{\mathrm{rem}}(\sigma')$ requires $\ell(\sigma') = N_{\max} - n_{\mathrm{rem}}(\sigma') - n_{\min}(\sigma') + 1$ degree slots, whereas even perimeter parity on bipartite $(4^4)$ and $(6^3)$ compresses this count to $\ell(\sigma') = \lfloor(N_{\max} - n_{\mathrm{rem}}(\sigma') - n_{\min}(\sigma'))/2\rfloor + 1$. Applying a parallel prefix sum via \texttt{thrust::exclusive\_scan} over $\ell(\sigma')$ packs all active generating-function slices contiguously without zero padding.
+
+In the numerical stage, we avoid the $O(M_{\max})$ memory overhead of bivariate coefficient arrays by evaluating $u$ at $M_{\max} + 2$ modular integers $u_b \in \{0,1,\dots,M_{\max}+1\} \pmod{p_k}$ across $K + 1$ distinct 61-bit primes $p_k < 2^{61}$, using $K = 2$ reconstruction primes with $p_1 p_2 \approx 5.32 \times 10^{36}$ plus one check prime $p_3$. A preliminary symbolic dry-run queries available device memory and batches up to $B_{\mathrm{batch}}$ $(p_k, u_b)$ evaluation points per pass, allocating up to $47.0\text{~GB}$ ($43.8\text{~GiB}$) of combined symbolic and numerical device buffers on the 48~GB NVIDIA L20 GPU across the production sweeps summarized in Table~\ref{tab:gpu_perf}. During polynomial propagation, warp-sized cooperative thread tiles stream contiguously across each active state's degree-and-node slice, narrowing the tile width when a final pass has fewer than eight evaluation points. Modular multiplication by $u_b^{c} \bmod p_k$ is evaluated via 64-bit Montgomery reduction (\texttt{Mont64})~\cite{Montgomery1985} using 64-bit integer high-half products and a single conditional subtraction, avoiding hardware integer division.
+
+Because cloud GPU execution is not backed by formal hardware proof certificates, every reconstructed series is subjected to four independent consistency checks. Low-order coefficients are compared directly against brute-force graph enumeration for $N \le 22$ and against single-threaded CPU transfer-matrix runs up to $N = 30\text{--}42$. At every perimeter and prime, the degree-$M_{\max}$ Newton interpolant in $u$ is checked for zero remainder at the overdetermined evaluation node $u = M_{\max} + 1 \pmod{p_k}$ and for the sum rule $\sum_m c_{N,m} \equiv Z_N(1) \pmod{p_k}$. In addition, the signed Chinese remainder integer agrees modulo the third 61-bit prime $p_3$ for all $5{,}002$ reconstructed $(N,m)$ entries of the four GPU-enumerated series, and intermediate sweeps match the final production runs identically at all shared perimeters between $N = 58$ and $66$ on $(6^3)$, $38$ and $44$ on Kagome, and $28$ and $32$ on Bounce.
+
+\section{Critical Constants and \texorpdfstring{$\theta$}{theta}-Collapse Analysis}
+\label{sec:results}
+
+\subsection{Pure Self-Avoiding Polygons (\texorpdfstring{$u=1$}{u=1}) and Connective Constants}
+
+To extract asymptotic parameters without floating-point loss of significance, we evaluate first- and second-order inhomogeneous differential approximants (IDAs)~\cite{Guttmann1989} in 85-digit arbitrary-precision arithmetic:
+\begin{equation}
+  \sum_{i=0}^{K} Q_i(z)\,\Bigl(z\frac{d}{dz}\Bigr)^i \tilde{F}(z) + R(z) = O\bigl(z^{N_{\mathrm{ord}}+1}\bigr),
+  \label{eq:ida_def}
+\end{equation}
+where $z = x^2$ on bipartite lattices and $z = x$ on non-bipartite lattices after factoring out the leading power $z^{k_0}$. Across the top five series orders on $(4^4)$, $(6^3)$, and $(3,12^2)$, we form all balanced first- and second-order approximants satisfying $\max_j \deg Q_j - \min_j \deg Q_j \le 2$ and $0 < 2-\hat{\alpha} < 4$, taking $R \equiv 0$ or $\deg R \le 3$ for $K = 1$ and $R \equiv 0$ or $\deg R \le 2$ for $K = 2$. Defective Pad\'e poles are rejected via a $3.5\,\mathrm{MAD}$ median-absolute-deviation filter, and the sample standard deviation across surviving approximants serves as our $1\sigma$ uncertainty estimate. For non-bipartite Kagome $(3,6,3,6)$ and Bounce $(3,4,6,4)$, alternating triangle and hexagon cycles produce strong complex-conjugate singularities near $|x| \approx x_c$ that appear as period-6 oscillations in consecutive ratios $p_N/p_{N-1}$. Restricting to high-degree second-order approximants with $K = 2$, $\deg Q_2 \ge 5$, $\deg Q_1, \deg Q_0 \ge 2$, $\max_j \deg Q_j - \min_j \deg Q_j \le 3$, $R \equiv 0$ or $\deg R \le 3$, $0 < 2-\hat{\alpha} < 4$, and a $3.0\,\mathrm{MAD}$ filter allows $Q_2(z)$ to absorb these conjugate root pairs. Applying Guttmann's linear correlation regression in the $(\hat{x}_c, 2-\hat{\alpha})$ plane at the exact Nienhuis exponent $2 - \alpha = 3/2$ and propagating the root-mean-square regression residual to $\mu = 1/x_c$ reduces the uncertainty on $\mu$ considerably.
+
+\begin{table}[t]
+\caption{\label{tab:pure_sap}Connective constants $\mu = 1/x_c$ and critical exponents $2-\alpha = 2\nu$ for pure self-avoiding polygons ($u=1$) from 85-digit IDAs. Values marked ``b'' use $(\hat{x}_c, 2-\hat{\alpha})$ linear regression at $2-\alpha = 3/2$; ``ex'' denotes exact algebraic values~\cite{DuminilCopinSmirnov2012} and Corollary~\ref{cor:star_props}(i).}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{llll}
+Lattice & $\mu$ (unbiased) & $\mu$ (exact/biased) & $2 - \alpha$ \\
+\colrule
+$(4^4)$      & $2.6381608(22)$ & $2.63815853$~\cite{ClisbyJensen2012} & $1.50019(17)$ \\
+$(6^3)$      & $1.847770(20)$  & $1.84775907$ (ex)                    & $1.5016(24)$  \\
+$(3,12^2)$   & $1.7110449(63)$ & $1.71104130$ (ex)                    & $1.5012(20)$  \\
+$(3,6,3,6)$  & $2.5601(34)$    & $2.56093(62)$ (b)                    & $1.46(16)$    \\
+$(3,4,6,4)$  & $2.557(33)$     & $2.563(14)$ (b)                      & $1.38(65)$    \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:pure_sap} summarizes the resulting $u = 1$ estimates. The square-lattice pure SAP counts $p_N = Z_N(1)$ for $N \le 52$ agree identically with OEIS sequence A002931~\cite{JensenGuttmann1999,ClisbyJensen2012,OEISA002931}. Unbiased IDAs on $(4^4)$, $(6^3)$, and $(3,12^2)$ reproduce $2 - \alpha = 3/2$ to $10^{-4}$--$10^{-3}$ and match the exact connective constants $\mu_{(6^3)} = \sqrt{2+\sqrt{2}}$ and $\mu_{(3,12^2)} = 1.711041296845\dots$ within $0.6\sigma$ at six significant digits. For Kagome at $N_{\max} = 44$, our biased estimate $\mu = 2.56093(62)$ agrees within $0.6\sigma$ with the $2.5606(2)$ compilation of Ref.~\cite{JensenGuttmannArchimedean1998} and with Jensen's higher-order unweighted SAP estimate $\mu = 2.560576765(10)$~\cite{Jensen2004}, while lying well above the rigorous lower bound $\mu > 2.548497$ of Ref.~\cite{Jensen2004}; the unbiased value $\mu = 2.5601(34)$ is likewise consistent. Finally, the Bounce $(3,4,6,4)$ series at $N_{\max} = 32$ yields $\mu_{(3,4,6,4)} = 2.563(14)$ from biased regression and $2.557(33)$ from unbiased IDAs, consistent with Alm's rigorous eigenvalue bounds~\cite{Alm2005}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{fig2_ida_theta.pdf}
+  \caption{\label{fig:ida_theta}Asymptotic series analysis across the coil-to-globule transition for $u = e^{\beta} \in [1.0, 3.10]$, using 85-digit IDAs on the square and honeycomb lattices and period-6 Darboux extrapolations on Kagome and Bounce: (a) effective critical exponent $2 - \alpha_{\mathrm{eff}}(u) = 2\nu_{\mathrm{eff}}(u)$ compared against the swollen SAW value $2\nu_{\mathrm{SAW}} = 3/2$ (gray dashed) and the exact Duplantier--Saleur tricritical $\theta$-point value $2\nu_\theta = 8/7 \approx 1.1429$ (red dashed); (b) effective growth factor $\mu(u) = 1/x_c(u)$. The critical trajectory of $(3,12^2)$ follows algebraically from $(6^3)$ via Theorem~\ref{thm:star_decoration} and crosses $2\nu_\theta = 8/7$ at $u_\theta^{(3,12^2)} = 4.70(27)$, outside the plotted $u \in [1.0, 3.10]$ window.}
+\end{figure}
+
+\subsection{Tricritical \texorpdfstring{$\theta$}{theta}-Collapse and Frustrated Schottky Precursor}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{fig3_cumulants.pdf}
+  \caption{\label{fig:cumulants}Finite-size thermodynamics across all five lattices: (a) mean contact density $\langle m \rangle_N / N$ at maximum perimeter $N_{\max}$, showing the single-pass triangle-detour ceilings $m_{\triangle,\mathrm{detour}}/N = 1/2$ on Kagome [Eq.~\eqref{eq:half_bound}] and $m_{\triangle,\mathrm{detour}}/N = 1/3$ on Bounce [Eq.~\eqref{eq:third_bound}] from Proposition~\ref{prop:local_bounds}, whereas quasi-one-dimensional Bounce triangle-square hairpin ribbons obey $m_{\mathrm{ribbon}}/N \le 2/3$; (b) specific heat per monomer $C_N(u) = \mathrm{Var}(m)_N / N$ at $N_{\max}$ (solid curves) and $N_{\max} - \Delta N$ (dashed curves), with $\Delta N = 4$ on $(4^4)$ and $(6^3)$, $\Delta N = 12$ on $(3,12^2)$, and $\Delta N = 3$ on $(3,6,3,6)$ and $(3,4,6,4)$, showing the upward shift of the specific-heat peak from $N_{\max} - \Delta N$ to $N_{\max}$ within each parity class.}
+\end{figure}
+
+Alongside infinite-perimeter series extrapolations, we compute the exact canonical contact cumulants at finite perimeter $N$: the mean contact density $\langle m \rangle_N / N$, the specific heat per monomer
+\begin{equation}
+  C_N(u) = \frac{K_2(N,u)}{N} = \frac{\bigl\langle (m - \langle m \rangle_N)^2 \bigr\rangle_N}{N},
+  \label{eq:cn_def}
+\end{equation}
+and the third central cumulant $K_3(N,u) = \langle (m - \langle m \rangle_N)^3 \rangle_N = \partial K_2(N,u)/\partial\beta$, whose zero crossing $K_3(N, u_{\mathrm{peak}}(N)) = 0$ tracks the specific-heat peak $u_{\mathrm{peak}}(N)$.
+
+Figure~\ref{fig:ida_theta} displays the effective exponent $2 - \alpha_{\mathrm{eff}}(u)$ and growth constant $\mu(u)$ across $u \in [1.0, 3.10]$. For Kagome and Bounce, where six-fold non-physical singularities destabilize unconstrained Pad\'e denominators away from $u = 1$, each point on the period-6 Darboux curve averages all surviving estimators across the top cycle $N_{\mathrm{end}} \in [N_{\max}-5, N_{\max}]$ from three sub-families. One sub-family uses intra-residue three-point power-law Neville--Aitken triplets $(N_{\mathrm{end}}-12, N_{\mathrm{end}}-6, N_{\mathrm{end}})$ subject to $N_{\mathrm{end}} - 12 \ge 18$, providing six endpoints on Kagome and three on Bounce; the other two sub-families apply unweighted six-step log-ratio ordinary least-squares (OLS) regressions of $\frac{1}{6}\ln[Z_N(u)/Z_{N-6}(u)] = \ln\mu(u) - [3 - \alpha_{\mathrm{eff}}(u)]\frac{1}{6}\ln[N/(N-6)]$ over windows of $W = 6$ and $W = 12$ consecutive perimeters ending at $N_{\mathrm{end}}$ subject to $N_{\min} - 6 \ge 12$, contributing six $W = 6$ windows on each lattice plus six $W = 12$ windows on Kagome and four on Bounce.
+
+Across all four lattices plotted in Fig.~\ref{fig:ida_theta}(a), $2 - \alpha_{\mathrm{eff}}(u)$ descends from the swollen plateau near $3/2$ into a shallow trough slightly below $8/7$ at $u_{\min} < u_\theta$, and then turns steeply upward across $8/7$ near $u_\theta$ toward values $2 - \alpha_{\mathrm{eff}} > 2$. This turnaround reflects the change in asymptotic functional form across the collapse transition: below $u_\theta$, competition between the swollen $N^{-5/2}$ behavior and tricritical $N^{-15/7}$ confluent corrections pulls finite-$N$ effective exponents modestly below $8/7$, whereas above $u_\theta$ the condensed globule develops the non-D-finite stretched-exponential surface tension $\exp[-\sigma(u) N^{1/2}]$~\cite{OwczarekPrellbergBrak1993,BrakOwczarekPrellberg1994}. Because $\exp[-\sigma(u) N^{1/2}]$ depresses consecutive coefficient ratios by $-O(N^{-1/2})$ rather than an algebraic $-g/N$ term, any purely power-law or D-finite differential approximant is driven upward to large effective values $2 - \alpha_{\mathrm{eff}}(u)$ once $\sigma(u) > 0$ turns on at $u_\theta$.
+
+For $(4^4)$ and $(6^3)$ we evaluate the $3.5\,\mathrm{MAD}$-filtered IDA ensemble on a fine local grid of spacing $\Delta u = 0.005$ spanning $[1.70, 2.10]$ on $(4^4)$ and $[2.20, 3.00]$ on $(6^3)$, locating $(u_\theta, \mu_\theta)$ from the upward crossing of the ensemble-mean curve $2 - \alpha_{\mathrm{eff}}(u) = 8/7$ above $u_{\min}$. Taking the crossing of the uncensored ensemble-mean curve rather than the mean of individual crossings avoids selection bias against approximants whose pre-collapse trough sits marginally above $8/7$. Uncertainties combine in quadrature the $3.5\,\mathrm{MAD}$-filtered sample standard deviation of individual IDA crossings on the $\Delta u = 0.005$ grid with half the finite-size drift $\frac{1}{2}|u_\theta(N_{\max}) - u_\theta(N_{\max}-4)|$. This yields $u_\theta^{(4^4)} = 1.933(41)$, $\beta_\theta^{(4^4)} = 0.659(21)$, and $\mu_\theta^{(4^4)} = 3.214(36)$ on $(4^4)$, agreeing within $0.4\sigma$ with the 59-step ISAW partition-function series estimate $u_\theta = 1.9474(10)$~\cite{BeatonGuttmannJensen2020}, together with $u_\theta^{(6^3)} = 2.60(16)$, $\beta_\theta^{(6^3)} = 0.956(61)$, and $\mu_\theta^{(6^3)} = 2.045(33)$ on $(6^3)$, consistent within $1.1\sigma$ with the 75-step honeycomb ISAW estimate $u_\theta = 2.767(2)$~\cite{BeatonGuttmannJensen2020}. Propagating the honeycomb crossing ensemble and finite-$N$ shift through Eq.~\eqref{eq:star_theta_map} in Corollary~\ref{cor:star_props}(ii) gives $u_\theta^{(3,12^2)} = 4.70(27)$, $\beta_\theta^{(3,12^2)} = 1.547(56)$, and $\mu_\theta^{(3,12^2)} = 2.444(45)$ on $(3,12^2)$, reflecting the diluted inter-triangle contact geometry. Meanwhile, the period-4 polygon parity of $(6^3)$ splits $(3,12^2)$ perimeters into period-12 cumulant branches: on $n \equiv 9 \pmod{12}$, $u_{\mathrm{peak}}(n)$ increases monotonically from $2.695$ at $n = 81$ to $3.881$ at $n = 117$ and $4.164$ at $n = 129$, whereas on $n \equiv 3 \pmod{12}$ the global specific-heat maximum crosses over from a discrete-$N_{\mathrm{HC}}$ shoulder at $u_{\mathrm{peak}}(111) = 3.648$ to the emerging bulk collapse peak at $u_{\mathrm{peak}}(123) = 3.144$ before drifting upward to $u_{\mathrm{peak}}(135) = 3.348$ [Fig.~\ref{fig:cumulants}(b)].
+
+\begin{table}[t]
+\caption{\label{tab:theta_summary}Tricritical $\theta$-collapse parameters across all five two-dimensional lattices: critical contact fugacity $u_\theta = e^{\beta_\theta}$, inverse temperature $\beta_\theta = \ln u_\theta$, critical growth factor $\mu_\theta = \mu(u_\theta)$, and finite-size specific-heat peak location $u_{\mathrm{peak}}(N_{\max})$.}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{lllll}
+Lattice & $u_\theta$ & $\beta_\theta$ & $\mu_\theta$ & $u_{\mathrm{peak}}(N_{\max})$ \\
+\colrule
+$(4^4)$      & $1.933(41)$ & $0.659(21)$ & $3.214(36)$ & $1.597\ (52)$  \\
+$(6^3)$      & $2.60(16)$  & $0.956(61)$ & $2.045(33)$ & $2.256\ (66)$  \\
+$(3,12^2)$   & $4.70(27)$  & $1.547(56)$ & $2.444(45)$ & $3.348\ (135)$ \\
+$(3,6,3,6)$  & $2.50(27)$  & $0.92(11)$  & $3.72(26)$  & $1.706\ (44)$  \\
+$(3,4,6,4)$  & $2.15(25)$  & $0.76(12)$  & $3.41(23)$  & $1.457\ (32)$  \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{fig4_fisher_zeros.pdf}
+  \caption{\label{fig:fisher}Exact 55-digit partition-function (Fisher) zeros of $Z_N(u) = \sum_m c_{N,m} u^m = 0$: (a) upper-half-plane complex zero loci for $\mathrm{Im}(u) > 0$ within $[-4.6, 5.4] \times [0, 4.2]$ at $N_{\max} = 52$ on $(4^4)$, $66$ on $(6^3)$, $135$ on $(3,12^2)$, $44$ on $(3,6,3,6)$, and $32$ on $(3,4,6,4)$, omitting four outer roots with $|u| > 5.6$ on $(3,12^2)$; (b) log-log finite-size scaling of the leading right-half-plane zero polar angle $\ln \arg(u_0)$ against $\ln N$ along fixed modular parity sequences, compared with the tricritical crossover slope $-\phi = -3/7$ (dashed line).}
+\end{figure}
+
+Figures~\ref{fig:ida_theta}(a) and~\ref{fig:cumulants} show how the one-dimensional contact ceilings of Proposition~\ref{prop:local_bounds} govern the finite-size crossover on the frustrated $z = 4$ Kagome and Bounce tilings. Even at infinite temperature ($u = 1$, $\beta = 0$), entropically favored two-edge triangle detours produce substantial baseline contact densities $\langle m \rangle_{44} / 44 = 0.264$ on Kagome and $\langle m \rangle_{32} / 32 = 0.233$ on Bounce, as seen in Fig.~\ref{fig:cumulants}(a). As $u$ increases on Bounce, $\langle m \rangle_N / N$ crosses its single-pass triangle-detour ceiling $1/3$ [Eq.~\eqref{eq:third_bound}] near the finite-size specific-heat peak $u_{\mathrm{peak}}(32) = 1.457$, where $\langle m \rangle_{32}/32 = 0.366$, entering the double-stranded triangle-square ribbon regime bounded by $2/3$. By contrast, thermal saturation of corner-sharing triangle detours on Kagome toward $1/2$ [Eq.~\eqref{eq:half_bound}] generates a broad Schottky-like specific-heat maximum at $u_{\mathrm{peak}}(44) = 1.706$, where $\langle m \rangle_{44}/44 = 0.427$ [Fig.~\ref{fig:cumulants}(b)].
+
+Collapsed-phase surface tension sets in only at stronger attraction, once Kagome exceeds its single-pass triangle-detour ceiling $m/N = 1/2$ above $u \approx 2.13$ and Bounce forms multi-hexagon contacts beyond quasi-one-dimensional ribbons. Across the period-6 Darboux sub-families, the individual sub-family crossings exhibit sample standard deviations $\sigma_{\mathrm{fam}} = 0.13$ across all three sub-families on Kagome and $\sigma_{\mathrm{fam}} = 0.23$ across the triplet and $W = 6$ sub-families on Bounce, whereas the Bounce $W = 12$ window reaches down to $N_{\min} - 6 = 12$ and stays slightly above $8/7$. A linear OLS fit of $u_{\mathrm{peak}}(N)$ against $N^{-3/7}$ over the top six perimeters $[N_{\max}-5, N_{\max}]$ gives $u_\theta^{\mathrm{cum}} = 2.97$ on Kagome and $1.92$ on Bounce. Because $u_{\mathrm{peak}}(N)$ at $N \le 44$ and $N \le 32$ is still governed by the non-critical Schottky shoulder rather than the asymptotic $\alpha_\theta = -1/7$ cusp regime, we use $u_\theta^{\mathrm{cum}}$ solely as a conservative systematic shift gauge $\frac{1}{2}|u_\theta - u_\theta^{\mathrm{cum}}|$ combined in quadrature with $\sigma_{\mathrm{fam}}$. This yields $u_\theta^{(3,6,3,6)} = 2.50(27)$ and $\mu_\theta^{(3,6,3,6)} = 3.72(26)$ on Kagome, and $u_\theta^{(3,4,6,4)} = 2.15(25)$ and $\mu_\theta^{(3,4,6,4)} = 3.41(23)$ on Bounce, as listed in Table~\ref{tab:theta_summary}. The uncertainties on $(3,6,3,6)$ and $(3,4,6,4)$ remain wider than on $(4^4)$ because the six-fold non-physical singularities and the low-temperature Schottky shoulder compress the post-crossover range below $N_{\max} = 44$ and $32$.
+
+Partition-function (Fisher) zeros $Z_N(u) = 0$ in the complex $u$-plane provide a complementary check on the crossover exponent $\phi = 3/7$~\cite{LeeKimLee2010}. Figure~\ref{fig:fisher} displays the upper-half-plane roots obtained by 55-digit Aberth--Ehrlich iteration and tracks the leading right-half-plane root of minimum positive polar angle $\arg(u_0) = \arctan[\mathrm{Im}(u_0)/\mathrm{Re}(u_0)]$ within $\mathrm{Re}(u) > 0.75$, $\mathrm{Im}(u) > 0$, and $|u| \le 5.6$. Of the four upper-half-plane roots on $(3,12^2)$ with $|u| > 5.6$ omitted from Fig.~\ref{fig:fisher}(a), three satisfy $\mathrm{Re}(u) < 0.75$ and only an isolated non-critical root near $7.33 + 3.85i$ of modulus $|u| \approx 8.28$ lies in $\mathrm{Re}(u) > 0.75$. Along fixed modular parity sequences [Fig.~\ref{fig:fisher}(b)], OLS log-log regressions of $\ln\arg(u_0)$ against $\ln N$ yield window slopes $-0.472(1)$ for $N = 40,42,\dots,52$ on $(4^4)$, $-0.483(11)$ for $N = 48,52,56,60,64$ on $(6^3)$, and $-0.453(26)$ for $N = 81,93,105,117,129$ on $(3,12^2)$. These parenthetical figures measure linear-regression scatter over the finite-$N$ window rather than asymptotic uncertainty: consecutive two-point effective slopes rise monotonically from $-0.480$ between $N = 40$ and $42$ to $-0.464$ between $N = 50$ and $52$ on $(4^4)$, and from $-0.530$ between $N = 48$ and $52$ to $-0.432$ between $N = 60$ and $64$ on $(6^3)$, approaching the exact Duplantier--Saleur value $-\phi = -3/7 \approx -0.4286$. For Kagome over $N = 25,31,37,43$ and Bounce over $N = 20,23,26,29,32$, where the window slopes are $-0.39(7)$ and $-0.48(7)$, the leading roots at $N \le 44$ and $N \le 32$ have $\mathrm{Re}(u_0) \approx 0.80\text{--}1.46$ and remain in the pre-asymptotic Schottky-to-$\theta$ crossover regime, producing visible curvature in $\ln\arg(u_0)$ as the bulk $\theta$-pinch detaches from local motif excitations.
+
+\section{Conclusions}
+\label{sec:conclusion}
+
+We have studied bivariate generating functions and $\theta$-collapse thermodynamics of interacting self-avoiding polygons across regular and frustrated Archimedean lattices by pairing an exact decoration transformation on $(3,12^2)$ with a modular GPU finite-lattice transfer-matrix implementation. Theorem~\ref{thm:star_decoration} and Corollary~\ref{cor:star_props} express $P_{(3,12^2)}(x,u)$ algebraically through $P_{(6^3)}(\tilde{x},\tilde{u})$, yielding exact bivariate series to $N_{\max} = 135$ and placing $(3,12^2)$ in the two-dimensional Duplantier--Saleur tricritical class with $\nu_\theta = 4/7$ and $\phi = 3/7$. For $(4^4)$, $(6^3)$, $(3,6,3,6)$, and $(3,4,6,4)$, orthogonal supercells combined with future-subgraph geodesic pruning, pre-merge dead-contact erasure, and 61-bit Montgomery modular evaluation carry the four-state connectivity frontier to $4.81 \times 10^7$ simultaneous states on a single 48~GB GPU, verified by overdetermined fugacity interpolation and redundant-prime Chinese remainder reconstruction.
+
+Across the frustrated $z = 4$ Kagome and Bounce tilings, the one-dimensional contact bounds of Proposition~\ref{prop:local_bounds} and Remark~\ref{rem:closed_ribbon}, namely $m_{\triangle,\mathrm{detour}}/N \le 1/2$ on Kagome versus $m_{\triangle,\mathrm{detour}}/N \le 1/3$ and $m_{\mathrm{ribbon}}/N \le 2/3$ on Bounce, separate local triangle-detour and double-stranded ribbon excitations from macroscopic droplet condensation and account for the prominent finite-$N$ Schottky shoulder below $u_\theta$. Extending bivariate enumerations on Kagome and Bounce toward $N \gtrsim 60$ via multi-GPU distributed hash tables remains a natural target for sharpening $u_\theta$ and tracking the Fisher zeros past the Schottky crossover.
+
+\section*{Code and Data Availability}
+
+The C++17 and CUDA source files \texttt{flm\_\allowbreak solver.cu} and \texttt{mont64.hpp}, arbitrary-precision analysis scripts, step-$1$ polygon sequences, and JSON datasets with all $4{,}735$ non-zero bivariate coefficients $c_{N,m}$ are available at \url{https://github.com/OmniComp-Lab/archimedean-isap-series}.
+
+\begin{acknowledgments}
+The author acknowledges the use of Google Gemini (via Antigravity) for assistance with C++/CUDA code optimization and manuscript preparation. All mathematical proofs, source code, citations, and computational results were independently verified by the author, who assumes full responsibility for the contents of this work.
+\end{acknowledgments}
+
+\appendix
+\section{Exact Enumeration Tables on Kagome, Bounce, and Star Lattices}
+\label{app:tables}
+
+Table~\ref{tab:kagome_bounce_series} lists the exact polygon counts $p_N = \sum_m c_{N,m}$ and first contact moments $M_1(N) = \sum_m m\,c_{N,m}$ per primitive unit cell for $3 \le N \le 44$ on Kagome $(3,6,3,6)$ and $3 \le N \le 32$ on Bounce $(3,4,6,4)$, alongside the $n \in 3\mathbb{Z}$ subsequence $p_n^{(3,12^2)}$ for $n = 3, 6, \dots, 135$ on the star $(3,12^2)$ lattice. In the full step-$1$ sequence on $(3,12^2)$, $p_{19}^{(3,12^2)} = 0$ follows directly from $p_8^{(6^3)} = 0$ by Corollary~\ref{cor:star_props}(iii).
+
+\input{tables_generated.tex}
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}
